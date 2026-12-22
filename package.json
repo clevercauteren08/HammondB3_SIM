@@ -1,0 +1,23 @@
+{
+  "name": "b3-organ",
+  "version": "1.0.0",
+  "description": "Hammond B3 organ (Web Audio + Web MIDI)",
+  "main": "main.js",
+  "author": "b3-organ",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "local.b3organ",
+    "productName": "B3 Organ",
+    "files": ["main.js", "index.html", "icon.ico", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "icon": "icon.ico", "target": ["nsis", "portable"], "signAndEditExecutable": false },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
